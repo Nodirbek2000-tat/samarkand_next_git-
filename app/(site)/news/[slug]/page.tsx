@@ -6,6 +6,7 @@ import { ArticleLayout, Pill } from "@/components/site/article";
 import { NewsCard } from "@/components/site/cards";
 import { PhotoGrid } from "@/components/site/lightbox";
 import { ProfileSkeleton } from "@/components/site/person-profile";
+import { VideoBlock } from "@/components/site/video-block";
 import { ViewTracker } from "@/components/site/view-tracker";
 import { api } from "@/lib/api/server";
 import { formatDate, stripHtml } from "@/lib/format";
@@ -64,6 +65,7 @@ async function NewsItem({ params }: { params: Promise<{ slug: string }> }) {
           )
         }
       >
+        <VideoBlock file={n.video_file} url={n.video_url} poster={n.cover} title={n.title} className="mt-14" />
         {n.images.length > 0 && <PhotoGrid images={n.images} className="mt-14" />}
         {n.source_url && (
           <a href={n.source_url} target="_blank" rel="noreferrer" className="mt-10 inline-flex items-center gap-2 font-semibold text-turq">

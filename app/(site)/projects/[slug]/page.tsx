@@ -7,6 +7,7 @@ import { SiyobRiver } from "@/components/projects/siyob-river";
 import { Cover } from "@/components/site/cover";
 import { PhotoGrid } from "@/components/site/lightbox";
 import { Reveal } from "@/components/site/reveal";
+import { VideoBlock } from "@/components/site/video-block";
 import { StatsStrip } from "@/components/site/blocks";
 import { ProjectCard } from "@/components/site/cards";
 import { Container, Pill, RichText, SectionTitle } from "@/components/site/ui";
@@ -42,7 +43,7 @@ async function ProjectDetail({ params }: { params: Promise<{ slug: string }> }) 
     p.website_url && { href: p.website_url, label: "Veb-sayt", icon: Globe },
     p.telegram_url && { href: p.telegram_url, label: "Telegram kanal", icon: Send },
     p.instagram_url && { href: p.instagram_url, label: "Instagram", icon: Camera },
-    p.video_url && !video && { href: p.video_url, label: "Video", icon: PlayCircle },
+    p.video_url && !video && !p.video_file && { href: p.video_url, label: "Video", icon: PlayCircle },
   ].filter(Boolean) as { href: string; label: string; icon: typeof Globe }[];
 
   return (
@@ -99,18 +100,7 @@ async function ProjectDetail({ params }: { params: Promise<{ slug: string }> }) 
                 )}
               </div>
             )}
-            {video && (
-              <Reveal className="mt-14 overflow-hidden rounded-[1.8rem] border border-ivory/10">
-                <iframe
-                  src={video}
-                  title={p.title}
-                  className="aspect-video w-full"
-                  allow="accelerometer; encrypted-media; gyroscope; picture-in-picture"
-                  allowFullScreen
-                  loading="lazy"
-                />
-              </Reveal>
-            )}
+            <VideoBlock file={p.video_file} url={p.video_url} poster={p.cover} title={p.title} className="mt-14" />
           </div>
 
           <aside className="lg:col-span-4">

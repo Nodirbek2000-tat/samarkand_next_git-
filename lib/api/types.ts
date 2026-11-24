@@ -68,7 +68,7 @@ export type NewsItem = {
   updated_at: string;
 };
 
-export type NewsDetail = NewsItem & { body: string; source_url: string; images: NewsImage[]; created_at: string };
+export type NewsDetail = NewsItem & { body: string; video_url: string; video_file: string | null; source_url: string; images: NewsImage[]; created_at: string };
 
 export type Film = {
   id: number;
@@ -159,6 +159,7 @@ export type ProjectDetail = Project & {
   objectives: string;
   expected_results: string;
   video_url: string;
+  video_file: string | null;
   website_url: string;
   telegram_url: string;
   instagram_url: string;
