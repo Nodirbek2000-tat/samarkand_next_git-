@@ -1,6 +1,10 @@
 import { cacheLife, cacheTag } from "next/cache";
 import type {
   Announcement,
+  CatalogCategory,
+  CatalogCompany,
+  CatalogCompanyDetail,
+  CatalogProduct,
   BoardMember,
   CouncilMember,
   Film,
@@ -98,6 +102,19 @@ export const api = {
   forumEdition: (year: string | number) => get<ForumEditionDetail>(`forum/${enc(String(year))}`, ["forum"]),
 
   partners: () => get<Partner[]>("partners", ["partners"]),
+
+  catalogCategories: () => get<CatalogCategory[]>("catalog/categories", ["catalog"]),
+  catalogCompanies: (p: { page?: number; page_size?: number; category?: string; search?: string } = {}) =>
+    get<Paginated<CatalogCompany>>(
+      `catalog/companies${qs({ page: p.page, page_size: p.page_size, category__slug: p.category, search: p.search })}`,
+      ["catalog"],
+    ),
+  catalogCompany: (slug: string) => get<CatalogCompanyDetail>(`catalog/companies/${enc(slug)}`, ["catalog"]),
+  catalogProducts: (p: { page?: number; page_size?: number; category?: string; search?: string } = {}) =>
+    get<Paginated<CatalogProduct>>(
+      `catalog/products${qs({ page: p.page, page_size: p.page_size, category__slug: p.category, search: p.search })}`,
+      ["catalog"],
+    ),
   telegram: () =>
     get<{ enabled: boolean; bot_username: string; bot_url: string; code_ttl: number }>("auth/telegram", ["settings"]),
   search: (q: string) => get<{ query: string; results: SearchResult[] }>(`search${qs({ q })}`, [

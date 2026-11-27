@@ -273,3 +273,26 @@ export type Partner = {
 };
 
 export type SearchResult = { kind: string; title: string; text: string; url: string };
+
+/* «Made in Samarkand» catalog */
+export type CatalogCategoryRef = { id: number; slug: string; title: string };
+export type CatalogCategory = CatalogCategoryRef & { image: string | null; order: number; companies_count: number; products_count: number };
+export type CatalogCompanyRef = { id: number; slug: string; title: string; logo: string | null };
+export type CatalogImage = { id: number; image: string };
+export type CatalogCompany = CatalogCompanyRef & { address: string; category: CatalogCategoryRef; products_count: number };
+export type CatalogCompanyProduct = { id: number; name: string; description: string; images: CatalogImage[] };
+export type CatalogProduct = CatalogCompanyProduct & { company: CatalogCompanyRef; category: CatalogCategoryRef };
+export type CatalogCompanyDetail = CatalogCompany & {
+  description: string;
+  phone: string;
+  sales_manager: string;
+  email: string;
+  website: string;
+  telegram: string;
+  instagram: string;
+  facebook: string;
+  youtube: string;
+  whatsapp: string;
+  images: CatalogImage[];
+  products: CatalogCompanyProduct[];
+};
