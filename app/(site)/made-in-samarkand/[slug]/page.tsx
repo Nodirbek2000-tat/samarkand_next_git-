@@ -68,7 +68,7 @@ async function Company({ params }: { params: Promise<{ slug: string }> }) {
           </Reveal>
           <Reveal className="lg:col-span-8" delay={0.1}>
             <Link
-              href={`/made-in-samarkand?category=${c.category.slug}#katalog`}
+              href={`/made-in-samarkand?category=${c.category.slug}#natijalar`}
               className="inline-flex rounded-full bg-gold/15 px-4 py-1.5 text-sm font-semibold text-gold hover:bg-gold/25"
             >
               {c.category.title}

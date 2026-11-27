@@ -117,7 +117,7 @@ export function ProductCard({ product }: { product: ProductLike }) {
 /** Plain GET form: works without JavaScript and keeps the chosen category and view. */
 export function CatalogSearch({ q, category, view }: { q: string; category: string; view: string }) {
   return (
-    <form action="/made-in-samarkand#katalog" className="relative w-full md:max-w-md" role="search">
+    <form action="/made-in-samarkand#natijalar" className="relative w-full md:max-w-md" role="search">
       {category && <input type="hidden" name="category" value={category} />}
       {view === "products" && <input type="hidden" name="view" value="products" />}
       <Search className="pointer-events-none absolute left-5 top-1/2 size-5 -translate-y-1/2 text-ivory/50" />

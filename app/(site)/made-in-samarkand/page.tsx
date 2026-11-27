@@ -30,7 +30,7 @@ function catalogHref({ view, category, q }: Filters, page = 1) {
     ...(page > 1 && { page: String(page) }),
   });
   const query = params.toString();
-  return `/made-in-samarkand${query ? `?${query}` : ""}#katalog`;
+  return `/made-in-samarkand${query ? `?${query}` : ""}#natijalar`;
 }
 
 export default async function MadeInSamarkandPage({ searchParams }: PageProps<"/made-in-samarkand">) {
@@ -156,7 +156,7 @@ async function CatalogBrowser({
         ))}
       </nav>
 
-      <div className="mb-8 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+      <div id="natijalar" className="mb-8 flex scroll-mt-28 flex-col gap-4 md:flex-row md:items-center md:justify-between">
         <div className="flex flex-wrap items-center gap-2">
           {TABS.map((tab) => (
             <Link
